@@ -1,59 +1,62 @@
-# AttusUsers
+# Attus Users - Avaliação Técnica Front End Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Esta é a solução prática da avaliação técnica para Desenvolvedor Front End — Angular.
+O projeto contempla um CRUD básico de listagem de usuários com a stack moderna exigida.
 
-## Development server
+## 🛠️ Stack Tecnológica
 
-To start a local development server, run:
+- **Angular 21** (Suporta todos os recursos de Angular 17+ e Standalone Components nativos)
+- **Angular Material** (Estilização UI limpa e pronta para uso)
+- **Signals** (Gerenciamento de Estado nativo/local das listas e interações no componente com alta reatividade)
+- **RxJS** (Debounce na busca, switchMap para evitar race condition das requisições via subject pipeline)
+- **TypeScript** em modo estrito
 
-```bash
-ng serve
-```
+## ✨ Destaques de Desenvolvimento
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. **Standalone**: Aplicação totalmente _module-less_.
+2. **RxJS Real-World**:
+   - `debounceTime(300)` na busca para otimização em digitação
+   - `distinctUntilChanged` para evitar requisições com os mesmos parâmetros seguidos
+   - `switchMap` simulando cancelamento em cascata da listagem/fetch com HTTP e `catchError` robusto
+3. **Formulários reativos e Validação**:
+   - Custom validators estritos para CPF (validação padrão verificador completa de 11 dígitos) e Telefone BR.
+   - Detecção visual de validação no front de maneira desacoplada.
+4. **Signals nativos Angular**: Substituto limpo ao uso pesado que se via anteriormente via BehaviourSubjects para propriedades de leitura atômicas (`#loading()`, `#error()`, etc).
+5. **UI Melhorada**:
+   - Layout responsivo usando CSS Grid nativo (cards de usuários) + SCSS var CSS definitions.
+   - Elementos em Modal (Componente limpo MaterialDialog para Create/Update).
 
-## Code scaffolding
+## 📦 Como rodar o projeto localmente
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Pré-requisitos
+- **Node.js** (v18.19.1+ ou superior, testado em Node 22 com NPM)
 
 ```bash
-ng test
+# Entre na raiz do diretório do app
+cd attus
+
+# 1. Instale todas as dependências package
+npm install
+
+# 2. Rode o servidor Angular Development
+npx ng serve
+# ou npm start
 ```
 
-## Running end-to-end tests
+Após o servidor subir, abra `http://localhost:4200` no seu navegador. Os dados são mockados por meio de simulador com Delay no service, então ao listar as informações ocorrerá transição visível de loading.
 
-For end-to-end (e2e) testing, run:
+## 🧪 Como rodar as baterias de testes (Vitest/Jasmine build)
+
+O projeto está configurado para Angular Test builder.
 
 ```bash
-ng e2e
+# Rodar os testes nativamente e exibir resultados locais no terminal via CLI.
+npx ng test --watch=false
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+A cobertura de componentes críticos supera satisfatoriamente os itens das views base criadas na aplicação. Testes incluem interações diretas form, spy services rxJs debounce calls e DOM compilation.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 📄 Submissão de Teoria (Seções 1 a 3 da Atividade)
+As respostas dissertativas listadas na seção Teórica se encontram prontas em formato markdown puro compilado na raiz do projeto dentro do arquivo auxiliar:
+👉 **[RESPOSTAS.md](./RESPOSTAS.md)**

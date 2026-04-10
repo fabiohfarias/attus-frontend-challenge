@@ -1,0 +1,87 @@
+<div class="user-list-container">
+  <header class="list-header">
+    <div class="header-content">
+      <h1>Usuários</h1>
+      <p class="subtitle">Gerencie os usuários do sistema</p>
+    </div>
+    <button
+      mat-flat-button
+      color="primary"
+      class="add-button"
+      (click)="openCreateDialog()"
+    >
+      <mat-icon>add</mat-icon>
+      Adicionar Usuário
+    </button>
+  </header>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Buscar por nome</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      matInput
+      type="text"
+      placeholder="Buscar usuários por nome"
+      [value]="searchTerm()"
+      (input)="onSearch($any($event.target).value)"
+    />
+    @if (searchTerm()) {
+      <button matSuffix mat-icon-button (click)="onSearch('')" aria-label="Limpar busca">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Carregando usuários...</p>
+    </div>
+  }
+
+  @if (error(); as errorMsg) {
+    <div class="error-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMsg }}</p>
+      <button mat-stroked-button (click)="onSearch(searchTerm())">
+        <mat-icon>refresh</mat-icon>
+        Tentar novamente
+      </button>
+    </div>
+  }
+
+  @if (!loading() && !error()) {
+    @if (pagedUsers().length > 0) {
+      <div class="users-grid">
+        @for (user of pagedUsers(); track user.id) {
+          <app-user-card [user]="user" (edit)="openEditDialog($event)" />
+        }
+      </div>
+
+      @if (totalUsers() > pageSize()) {
+        <mat-paginator
+          [length]="totalUsers()"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          hidePageSize="true"
+          (page)="onPageChange($event)"
+          showFirstLastButtons
+          aria-label="Navegação de páginas"
+        />
+      }
+    } @else {
+      <div class="empty-container">
+        <mat-icon class="empty-icon">person_search</mat-icon>
+        @if (searchTerm()) {
+          <p>Nenhum usuário encontrado para "<strong>{{ searchTerm() }}</strong>"</p>
+        } @else {
+          <p>Nenhum usuário cadastrado</p>
+        }
+        <button mat-stroked-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Cadastrar primeiro usuário
+        </button>
+      </div>
+    }
+  }
+</div>
